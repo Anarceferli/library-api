@@ -5,7 +5,8 @@ import jakarta.validation.constraints.Positive;
 
 public record CreateBookRequest(    @NotBlank String title,
     @NotBlank String  author,
-    @Positive int totalCopies
+    @Positive int totalCopies,
+    @NotBlank String isbn
 
  ) {
 
