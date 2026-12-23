@@ -2,6 +2,8 @@ package com.example.library.book;
 
 
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -35,5 +37,9 @@ public class BookController {
    public BookResponse getById(@Valid @PathVariable Long Id){
     return bookService.getById(Id);
    }
-
+   @GetMapping
+   public List<BookResponse> getAll(){
+        return bookService.getAll();
+        
+   }
 }

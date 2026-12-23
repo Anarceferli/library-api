@@ -1,5 +1,6 @@
 package com.example.library.book;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -34,5 +35,15 @@ public class BookService {
         Book book = bookrepository.findById(Id)
             .orElseThrow(() -> new NotFoundException("Book not found"));
         return new BookResponse(book.getId(),book.getAuthor(),book.getTitle(),book.getAvailableCopies(),book.getTotalCopies(),book.getIsbn());
+    }
+    public List<BookResponse> getAll(){
+        List<Book> books = bookrepository.findAll();
+        List<BookResponse> responses = new ArrayList<>();
+
+        for (Book book : books) {
+            responses.add(new BookResponse(book.getId(),book.getAuthor(),book.getTitle(),book.getAvailableCopies(),book.getTotalCopies(),book.getIsbn()));
+        }
+
+        return responses;
     }
 }
