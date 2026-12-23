@@ -1,5 +1,8 @@
 package com.example.library.book;
 
+import java.util.List;
+import java.util.NoSuchElementException;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,5 +26,11 @@ public class BookService {
         return new BookResponse(saved.getId(),saved.getAuthor(),saved.getTitle(),saved.getAvailableCopies(),saved.getTotalCopies(),saved.getIsbn());
        
         
+    }
+   
+    public BookResponse getById(Long Id){
+        Book book = bookrepository.findById(Id)
+            .orElseThrow(() -> new NoSuchElementException("Book not found"));
+        return new BookResponse(book.getId(),book.getAuthor(),book.getTitle(),book.getAvailableCopies(),book.getTotalCopies(),book.getIsbn());
     }
 }
