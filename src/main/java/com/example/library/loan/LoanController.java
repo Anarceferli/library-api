@@ -1,0 +1,30 @@
+package com.example.library.loan;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.library.loan.dto.CreateLoanRequest;
+import com.example.library.loan.dto.LoanResponse;
+
+import jakarta.validation.Valid;
+
+@RestController
+
+@RequestMapping("/loans")
+public class LoanController {
+    private final LoanService loanService;
+    LoanController(LoanService loanService){
+        this.loanService=loanService;
+    }
+    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping
+    public LoanResponse loan( @RequestBody @Valid CreateLoanRequest request){
+        return loanService.loan(request);
+
+
+    }
+}
