@@ -1,5 +1,7 @@
 package com.example.library.loan;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -38,5 +40,9 @@ public class LoanController {
     public LoanResponse getById(@PathVariable Long id){
         return loanService.getById(id);
     }
+    @GetMapping("/overdue")
+    public List<LoanResponse> getOverdue(){
+        return loanService.getOverdue();
 
-}
+    }
+ }
