@@ -12,5 +12,5 @@ public interface LoanRepository extends JpaRepository<Loan , Long>{
     boolean existsByBookIdAndMemberIdAndReturnedAtIsNull(Long bookId, Long memberId);
     List<Loan> findByMemberId(Long memberId);
     List<Loan> findByDueDateBeforeAndReturnedAtIsNull(LocalDateTime time);
-    
+    boolean existsByBookId(Long bookId);
 }
