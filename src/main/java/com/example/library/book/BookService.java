@@ -11,12 +11,15 @@ import com.example.library.book.dto.BookResponse;
 import com.example.library.book.dto.CreateBookRequest;
 import com.example.library.common.BusinessException;
 import com.example.library.common.NotFoundException;
+import com.example.library.loan.LoanRepository;
 
 @Service
 public class BookService {
     private final BookRepository bookrepository;
-    BookService(BookRepository bookrepository ){
+    private final LoanRepository loanRepository;
+    BookService(BookRepository bookrepository , LoanRepository loanRepository){
         this.bookrepository=bookrepository;
+        this.loanRepository=loanRepository;
     }
     @Transactional
     public BookResponse create(CreateBookRequest request){
@@ -63,6 +66,16 @@ public class BookService {
         book.setTitle(request.title());
         book.setIsbn(request.isbn());
         return new BookResponse(book.getId(),book.getAuthor(),book.getTitle(),book.getAvailableCopies(),book.getTotalCopies(),book.getIsbn());
+
+    }
+    @Transactional
+    public void delete(Long id){
+        Book book = bookrepository.findById(id)
+         .orElseThrow(() -> new NotFoundException("The book is not found."));
+         if(loanRepository.existsByBookId(id)){
+            throw new BusinessException("The book cannot be deleted it has loan record.");
+         }
+         bookrepository.delete(book);
 
     }
 }
