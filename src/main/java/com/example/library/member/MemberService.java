@@ -32,4 +32,5 @@ public class MemberService {
             .orElseThrow(() -> new NotFoundException("Bu id`de isdifadeci tapilmadi"));
         return  new MemberResponse(find.getFullname(), find.getEmail() , find.getId() , find.getCreatedAt());
     }
+    
 }

@@ -5,12 +5,15 @@ package com.example.library.loan;
 import com.example.library.common.NotFoundException;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.library.book.Book;
 import com.example.library.book.BookRepository;
+import com.example.library.book.dto.BookResponse;
 import com.example.library.common.BusinessException;
 import com.example.library.loan.dto.CreateLoanRequest;
 import com.example.library.loan.dto.LoanResponse;
@@ -65,4 +68,21 @@ public class LoanService {
 
 
     }
-}
+    public LoanResponse getreturned(Long id){
+         Loan loan = loanRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("The loan id not found."));
+        return new LoanResponse( loan.getId() , loan.getMember().getId() , loan.getBook().getId()  , loan.getBorrowedAt() , loan.getDueDate(), loan.getReturnedAt());
+    }
+    public List<LoanResponse> getAllLoans(Long id){
+         Member member = memberRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("The loan id not found."));
+       List<Loan> loans = loanRepository.findByMemberId(id);
+        List<LoanResponse> responses = new ArrayList<>();
+        for (Loan loan : loans) {
+            responses.add(new LoanResponse(loan.getId(),loan.getMember().getId(),loan.getBook().getId(),loan.getBorrowedAt(),loan.getDueDate(),loan.getReturnedAt()));
+        }
+
+        return responses;
+    }
+
+}   
