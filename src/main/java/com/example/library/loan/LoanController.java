@@ -1,6 +1,7 @@
 package com.example.library.loan;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -33,4 +34,9 @@ public class LoanController {
     public LoanResponse returned(@PathVariable Long id){
         return loanService.returned(id);
     }
+    @GetMapping("/{id}/returned")
+    public LoanResponse getreturned(@PathVariable Long id){
+        return loanService.getreturned(id);
+    }
+    
 }
