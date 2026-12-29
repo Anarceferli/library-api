@@ -29,14 +29,14 @@ public class LoanController {
 
 
     }
-    @PostMapping("/{id}/returned")
+    @PostMapping("/{id}/return")
 
     public LoanResponse returned(@PathVariable Long id){
         return loanService.returned(id);
     }
-    @GetMapping("/{id}/returned")
-    public LoanResponse getreturned(@PathVariable Long id){
-        return loanService.getreturned(id);
+    @GetMapping("/{id}")
+    public LoanResponse getById(@PathVariable Long id){
+        return loanService.getById(id);
     }
-    
+
 }
