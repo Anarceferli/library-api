@@ -4,6 +4,8 @@ package com.example.library.loan;
 
 import com.example.library.common.NotFoundException;
 
+import java.time.LocalDateTime;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,6 +48,21 @@ public class LoanService {
         book.setAvailableCopies(book.getAvailableCopies()-1);
         Loan loaned= new Loan(book ,member);
         loanRepository.save(loaned);
-        return new LoanResponse( loaned.getId() , loaned.getMember().getId() , loaned.getBook().getId()  , loaned.getBorrowedAt() , loaned.getDueDate());
+        return new LoanResponse( loaned.getId() , loaned.getMember().getId() , loaned.getBook().getId()  , loaned.getBorrowedAt() , loaned.getDueDate(), loaned.getReturnedAt());
+    }
+    @Transactional
+    public LoanResponse returned(Long id){
+        Loan loan = loanRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("The loan id not found."));
+        if(loan.getReturnedAt() != null){
+            throw new BusinessException("You already returned this book");
+        }
+        Book book = loan.getBook();
+        book.setAvailableCopies(book.getAvailableCopies()+1);
+        loan.setReturnedAt(LocalDateTime.now());
+        loanRepository.save(loan);
+        return new LoanResponse( loan.getId() , loan.getMember().getId() , loan.getBook().getId()  , loan.getBorrowedAt() , loan.getDueDate(), loan.getReturnedAt());
+
+
     }
 }
