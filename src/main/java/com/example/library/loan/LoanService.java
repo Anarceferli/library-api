@@ -83,5 +83,15 @@ public class LoanService {
 
         return responses;
     }
+    public List<LoanResponse> getOverdue(){
+        LocalDateTime time = LocalDateTime.now();
+        List<Loan> loans = loanRepository.findByDueDateBeforeAndReturnedAtIsNull(time);
+        List<LoanResponse> responses = new ArrayList<>();
+         for (Loan loan : loans) {
+            responses.add(new LoanResponse(loan.getId(),loan.getMember().getId(),loan.getBook().getId(),loan.getBorrowedAt(),loan.getDueDate(),loan.getReturnedAt()));
+        }
+
+        return responses;
+    }
 
 }   
